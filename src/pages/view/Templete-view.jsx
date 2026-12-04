@@ -21,6 +21,8 @@ export default function Templeteview() {
 
   if (!templete) return null;
 
+  const user = JSON.parse(localStorage.getItem("user"));
+
   return (
     <>
       <HeaderStyle>
@@ -34,8 +36,8 @@ export default function Templeteview() {
           <img src={Profile} />
           <Info>
             <Name>
-              <span>최재우</span>
-              <Major>FE</Major>
+              <span>{user.name}</span>
+              <Major>{user.major}</Major>
             </Name>
           </Info>
         </li>
