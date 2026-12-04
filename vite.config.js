@@ -9,10 +9,10 @@ export default defineConfig({
     alias: {
       "@": "/src",
       "@components": "/src/components",
+      "@pages": "/src/pages",
       "@assets": "/src/assets",
       "@api": "/src/api",
       "@utils": "/src/utils",
-      "@pages": "/src/pages",
     },
   },
 });
