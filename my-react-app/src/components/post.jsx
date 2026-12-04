@@ -1,10 +1,13 @@
 import styled from "@emotion/styled";
-import likeIcon from "../assets/like.svg";
-import likedIcon from "../assets/like-fill.svg";
-import commentIcon from "../assets/comment.svg";
-import { useState } from "react";
 
-export default function post({ title, name, major, onClick }) {
+import likeIcon from "@assets/like.svg";
+import likedIcon from "@assets/like-fill.svg";
+
+import { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+
+export default function post({ title, name, major, onClick, id }) {
+  const navigate = useNavigate();
   const [likeCount, likeSetCount] = useState(0);
   const [commentCount, commentSetCount] = useState(0);
   const date = new Date();
@@ -12,15 +15,21 @@ export default function post({ title, name, major, onClick }) {
   const year = date.getFullYear();
   const month = date.getMonth() + 1;
   const day = date.getDate();
+
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  const usersItem = {
+    ...user,
+  };
   return (
     <>
       <Post>
         <span onClick={onClick}>
           <Posthead>
             <div>
-              <span>최재우</span>
+              <span>{usersItem.nickname}</span>
               <span>/</span>
-              <span>FE</span>
+              <span>{usersItem.major}</span>
             </div>
             <span>{`${year}-${month}-${day}`}</span>
           </Posthead>
@@ -48,7 +57,12 @@ export default function post({ title, name, major, onClick }) {
             </Align>
           </li>
 
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            onClick={() => navigate(`/post/${id}`)}
+          >
             <path
               fill="currentColor"
               fillRule="evenodd"

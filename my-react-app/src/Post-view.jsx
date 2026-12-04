@@ -1,13 +1,16 @@
-import { useNavigate, useParams } from "react-router-dom";
 import styled from "@emotion/styled";
-import Header from "./components/header.jsx";
-import Profile from "./assets/profile.svg";
-import Back from "./assets/left-arrow.svg";
-import likeIcon from "./assets/likes.svg";
-import likedIcon from "./assets/like-fill.svg";
-import { useState } from "react";
 
-export default function Postview({ Date }) {
+import Header from "@components/header.jsx";
+
+import Profile from "@assets/profile.svg";
+import Back from "@assets/left-arrow.svg";
+import likeIcon from "@assets/likes.svg";
+import likedIcon from "@assets/like-fill.svg";
+
+import { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+
+export default function Postview() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [likeCount, likeSetCount] = useState(0);
@@ -18,13 +21,19 @@ export default function Postview({ Date }) {
     return <p>게시글을 찾을 수 없습니다.</p>;
   }
 
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  const usersItem = {
+    ...user,
+  };
+
   return (
     <>
       <HeaderStyle>
         <Header />
       </HeaderStyle>
 
-      <BackBtn src={Back} onClick={() => navigate("/")} />
+      <BackBtn src={Back} onClick={() => navigate("/", { replace: true })} />
 
       <TitleSection>
         <TitleContainer>
@@ -37,8 +46,8 @@ export default function Postview({ Date }) {
           <img src={Profile} />
           <Info>
             <Name>
-              <span>최재우</span>
-              <Major>FE</Major>
+              <span>{usersItem.nickname}</span>
+              <Major>{usersItem.major}</Major>
             </Name>
             <Date1>{post.date}</Date1>
           </Info>
@@ -86,21 +95,14 @@ export default function Postview({ Date }) {
         <Align>
           <Foothead>
             <Title>댓글</Title>
-            <Span>2개</Span>
+            <Span></Span>
           </Foothead>
           <Footbody>
             <CommentContainer>
               <Comment>
                 <img src={Profile} />
                 <CommentInfo>
-                  <Title>최재우</Title>
-                  <Text>댓글 내용입니다.</Text>
-                </CommentInfo>
-              </Comment>
-              <Comment>
-                <img src={Profile} />
-                <CommentInfo>
-                  <Title>최재우</Title>
+                  <Title>{usersItem.nickname}</Title>
                   <Text>댓글 내용입니다.</Text>
                 </CommentInfo>
               </Comment>

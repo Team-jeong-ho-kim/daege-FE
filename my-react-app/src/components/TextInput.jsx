@@ -1,4 +1,5 @@
 import styled from "@emotion/styled";
+
 import { useState } from "react";
 
 export default function TextInput({
@@ -31,7 +32,6 @@ export default function TextInput({
             value={value}
             onChange={handleChange}
             maxLength={length}
-            length={length}
             required
           />
         )}

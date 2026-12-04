@@ -1,5 +1,5 @@
 import styled from "@emotion/styled";
-import { useState } from "react";
+
 import { MdNavigateNext, MdNavigateBefore } from "react-icons/md";
 
 export default function Pagination({ totalPages, pageNum, setPageNum }) {

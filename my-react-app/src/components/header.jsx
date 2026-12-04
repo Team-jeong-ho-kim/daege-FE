@@ -1,6 +1,7 @@
 import styled from "@emotion/styled";
-import Logo from "../assets/logo.png";
-import Profile from "../assets/profile.svg";
+import Logo from "@assets/logo.png";
+import Profile from "@assets/profile.svg";
+
 import { useNavigate } from "react-router-dom";
 
 export default function header() {

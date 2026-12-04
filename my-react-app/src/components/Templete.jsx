@@ -1,13 +1,11 @@
 import styled from "@emotion/styled";
 
-export default function TempleteSelect({ title, Text, $active, onClick }) {
+export default function Templetes({ title, Text, $active, onClick }) {
   return (
     <>
       <Templete $active={$active} onClick={onClick}>
         <TempleteBtn>{title}</TempleteBtn>
-        <TempleteText $active={$active} onClick={onClick}>
-          {Text}
-        </TempleteText>
+        <TempleteText $active={$active}>{Text}</TempleteText>
       </Templete>
     </>
   );

@@ -1,13 +1,16 @@
-import Post from "./components/post.jsx";
 import styled from "@emotion/styled";
-import Header from "./components/header.jsx";
-import DropMenu from "./components/DropMenu.jsx";
-import Footer from "./components/Pagination.jsx";
-import PlusBtn from "./assets/plus.svg";
-import Cancel from "./assets/cancel.svg";
+
+import Post from "@components/post.jsx";
+import Header from "@components/header.jsx";
+import DropMenu from "@components/DropMenu.jsx";
+import Footer from "@components/Pagination.jsx";
+
+import PlusBtn from "@assets/plus.svg";
+import Cancel from "@assets/cancel.svg";
+import Create from "@assets/write.svg";
+
+import Templete from "@assets/copy-plus.svg";
 import { useEffect, useState } from "react";
-import Create from "./assets/write.svg";
-import Templete from "./assets/copy-plus.svg";
 import { useNavigate } from "react-router-dom";
 import { getPosts, getPost } from "./utils/posts.js";
 
@@ -61,6 +64,7 @@ export default function App() {
               currentPosts.map((post) => (
                 <Post
                   key={post.id}
+                  id={post.id}
                   title={post.title}
                   onClick={() => navigate(`/post/${post.id}`)}
                 />
@@ -70,7 +74,7 @@ export default function App() {
           <Plus>
             <Align
               style={{ display: isOpen ? "flex" : "none" }}
-              onClick={() => navigate("/templete/id")}
+              onClick={() => navigate("/templete")}
             >
               템플릿 생성
               <Border
@@ -82,7 +86,7 @@ export default function App() {
             </Align>
             <Align
               style={{ display: isOpen ? "flex" : "none" }}
-              onClick={() => navigate("/templete")}
+              onClick={() => navigate("/templete/select")}
             >
               게시글 작성
               <Border
@@ -129,7 +133,7 @@ const Menu = styled.div`
   display: flex;
   justify-content: flex-end;
   width: 100%;
-  margin: 8px 16px;
+  margin: 8px 0px;
 `;
 const Padding = styled.h1`
   padding-top: 80px;

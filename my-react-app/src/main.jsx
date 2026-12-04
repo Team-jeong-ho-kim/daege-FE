@@ -1,11 +1,14 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import App from "./App.jsx";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import PostPart from "./Post-part.jsx";
-import Templete from "./Templete.jsx";
-import TempleteCreate from "./TempleteCreate.jsx";
+
+import App from "./App.jsx";
+import PostPart from "./PostCreate.jsx";
+import TempleteSelect from "./TempleteSelect.jsx";
+import TempleteChoice from "./TempletesChoice.jsx";
 import PostView from "./Post-view.jsx";
+import TempleteCreate from "./TempleteCreate.jsx";
+import Templeteview from "./Templete-view.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -14,8 +17,10 @@ createRoot(document.getElementById("root")).render(
         <Route path="/" element={<App />} />
         <Route path="/post/create/:id" element={<PostPart />} />
         <Route path="/post/:id" element={<PostView />} />
-        <Route path="templete" element={<Templete />} />
-        <Route path="templete/:id" element={<TempleteCreate />} />
+        <Route path="/templetes/:id" element={<Templeteview />} />
+        <Route path="/templete/select" element={<TempleteSelect />} />
+        <Route path="/templete" element={<TempleteChoice />} />
+        <Route path="/templete/create/:id" element={<TempleteCreate />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

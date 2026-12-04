@@ -1,20 +1,32 @@
-import TextSet from "./components/TextSet.jsx";
 import styled from "@emotion/styled";
-import Header from "./components/header.jsx";
-import Text from "./components/TextInput.jsx";
-import Profile from "./assets/profile.svg";
-import Back from "./assets/left-arrow.svg";
-import { useState } from "react";
-import { data, useLocation, useNavigate, useParams } from "react-router-dom";
-import Templete from "./Templete.jsx";
 
-export default function Post({ onChange }) {
+import TextSet from "@components/TextSet.jsx";
+import Header from "@components/header.jsx";
+import Text from "@components/TextInput.jsx";
+
+import Profile from "@assets/profile.svg";
+import Back from "@assets/left-arrow.svg";
+
+import { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+
+export default function Post() {
   const [selected, setSelected] = useState("");
   const { id } = useParams();
+  const isNewTemplate = id === "new";
   const [isPosted, setIsPosted] = useState(false);
   const navigate = useNavigate();
   const [title, setTitle] = useState("");
   const [contents, setContents] = useState([]);
+  const [texts, setTexts] = useState(() => {
+    if (isNewTemplate) return [];
+
+    const templetes = JSON.parse(localStorage.getItem("templetes")) || [];
+
+    const selectedTemplete = templetes.find((item) => String(item.id) === id);
+
+    return selectedTemplete?.fields || [];
+  });
 
   const date = new Date();
 
@@ -80,8 +92,6 @@ export default function Post({ onChange }) {
     }
   }
 
-  console.log(selected);
-
   return (
     <>
       <HeaderStyle>
@@ -91,7 +101,7 @@ export default function Post({ onChange }) {
         src={Back}
         width="32px"
         height="32px"
-        onClick={() => window.history.back()}
+        onClick={() => navigate("-1", { replace: true })}
       />
       <form
         onSubmit={(e) => {
@@ -213,6 +223,16 @@ export default function Post({ onChange }) {
               />
             </>
           )}
+          {(isNewTemplate ? texts : texts).map((text, index) => (
+            <Text
+              key={text.id}
+              title={text.title}
+              length={text.length}
+              onValueChange={(value) =>
+                handleContentChange(index, value, text.title)
+              }
+            />
+          ))}
         </Align>
         <BorderLine />
         <Align>

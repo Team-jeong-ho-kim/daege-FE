@@ -7,3 +7,9 @@ export function getPost(id) {
 
   return posts.find((post) => post.id === Number(id));
 }
+
+export function getTempletes() {
+  const templetes = JSON.parse(localStorage.getItem("templetes")) || [];
+
+  return templetes.filter((item) => item.type === "template");
+}

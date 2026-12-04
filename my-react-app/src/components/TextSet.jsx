@@ -1,5 +1,4 @@
 import styled from "@emotion/styled";
-import { useState } from "react";
 
 export default function TextSet({ selected, setSelected }) {
   return (
