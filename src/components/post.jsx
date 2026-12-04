@@ -6,32 +6,34 @@ import likedIcon from "@assets/like-fill.svg";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-export default function post({ title, name, major, onClick, id }) {
+export default function post({ title, onClick, id }) {
   const navigate = useNavigate();
   const [likeCount, likeSetCount] = useState(0);
   const [commentCount, commentSetCount] = useState(0);
-  const date = new Date();
 
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
+  const posts = JSON.parse(localStorage.getItem("posts")) || [];
+  const post = posts.find((item) => String(item.id) === String(id));
+  if (!post) {
+    return null;
+  }
+  const date = new Date(post.createdAt);
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
 
   const user = JSON.parse(localStorage.getItem("user"));
-
-  const usersItem = {
-    ...user,
-  };
   return (
     <>
       <Post>
         <span onClick={onClick}>
           <Posthead>
             <div>
-              <span>{usersItem.nickname}</span>
+              <span>{user.nickname}</span>
               <span>/</span>
-              <span>{usersItem.major}</span>
+              <span>{user.major}</span>
             </div>
-            <span>{`${year}-${month}-${day}`}</span>
+            <span>
+              {date.getFullYear()}/{month}/{day}
+            </span>
           </Posthead>
           <Title>{title}</Title>
         </span>

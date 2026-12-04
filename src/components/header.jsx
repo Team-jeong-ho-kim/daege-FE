@@ -6,6 +6,10 @@ import { useNavigate } from "react-router-dom";
 
 export default function header() {
   const navigate = useNavigate();
+
+  function handleLogoClick() {
+    navigate("/mypage");
+  }
   return (
     <Bg>
       <Align onClick={() => navigate("/")}>
@@ -14,7 +18,7 @@ export default function header() {
           <strong>대게</strong>
         </span>
       </Align>
-      <Align>
+      <Align onClick={handleLogoClick}>
         <img src={Profile} alt="profile" width="40" height="40" />
         <span>마이페이지</span>
       </Align>

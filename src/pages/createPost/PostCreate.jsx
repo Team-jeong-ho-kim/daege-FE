@@ -28,12 +28,6 @@ export default function Post() {
     return selectedTemplete?.fields || [];
   });
 
-  const date = new Date();
-
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
-
   const handleContentChange = (index, value, contentTitle) => {
     setContents((prev) => {
       const next = [...prev];
@@ -45,41 +39,16 @@ export default function Post() {
     });
   };
 
-  // async function PostUp() {
-  //   try {
-  //     const response = await fetch("/board", {
-  //       method: "POST",
-  //       headers: {
-  //         "Content-Type": "application/json",
-  //       },
-  //       body: JSON.stringify({
-  //         title: title,
-  //         contents: contents,
-  //         Templete: id,
-  //       }),
-  //     });
-
-  //     if (!response.ok) {
-  //       throw new Error("게시글 저장 실패");
-  //     }
-  //     const data = await response.json();
-
-  //     navigate(`/post/${data.id}`);
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // }
-
   function PostUp() {
     try {
       const posts = JSON.parse(localStorage.getItem("posts")) || [];
 
       const newPost = {
-        id: Date.now(),
+        id: now,
         title: title,
         contents: contents,
         Templete: id,
-        date: `${year}-${month}-${day}`,
+        createdAt: now,
       };
 
       posts.push(newPost);
@@ -91,6 +60,12 @@ export default function Post() {
       console.error(error);
     }
   }
+
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+
+  const user = JSON.parse(localStorage.getItem("user"));
 
   return (
     <>
@@ -127,10 +102,12 @@ export default function Post() {
           <img src={Profile} />
           <Info>
             <Name>
-              <span>최재우</span>
-              <Major>FE</Major>
+              <span>{user.nickname}</span>
+              <Major>{user.major}</Major>
             </Name>
-            <Dates>{`${year}-${month}-${day}`}</Dates>
+            <Dates>
+              {now.getFullYear()}/{month}/{day}
+            </Dates>
           </Info>
         </ProfileContainer>
         <BorderLine />
@@ -223,7 +200,7 @@ export default function Post() {
               />
             </>
           )}
-          {(isNewTemplate ? texts : texts).map((text, index) => (
+          {texts.map((text, index) => (
             <Text
               key={text.id}
               title={text.title}

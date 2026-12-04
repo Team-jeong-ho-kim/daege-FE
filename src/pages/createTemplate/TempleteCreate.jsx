@@ -27,10 +27,6 @@ export default function TempleteMake() {
   const [delModalOpen, setDelModalOpen] = useState(false);
   const [templateName, setTemplateName] = useState("");
   const [description, setDescription] = useState("");
-  const date = new Date();
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
   const handleContentChange = (index, value, contentTitle) => {
     setContents((prev) => {
       const next = [...prev];
@@ -41,6 +37,12 @@ export default function TempleteMake() {
       return next;
     });
   };
+
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
 
   const addText = () => {
     if (!contentTitle.trim()) return;
@@ -71,33 +73,7 @@ export default function TempleteMake() {
     setContentTitle("");
   };
 
-  // async function PostUp() {
-  //   try {
-  //     const response = await fetch("/board", {
-  //       method: "POST",
-  //       headers: {
-  //         "Content-Type": "application/json",
-  //       },
-  //       body: JSON.stringify({
-  //         title: title,
-  //         contents: contents,
-  //         Templete: id,
-  //       }),
-  //     });
-
-  //     if (!response.ok) {
-  //       throw new Error("게시글 저장 실패");
-  //     }
-  //     const data = await response.json();
-
-  //     navigate(`/post/${data.id}`);
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // }
-
   const saveTemplate = () => {
-    console.log("저장 버튼 클릭 시 texts:", texts);
     if (!templateName.trim()) {
       alert("템플릿 이름을 입력해주세요.");
       return;
@@ -234,10 +210,12 @@ export default function TempleteMake() {
           <img src={Profile} />
           <Info>
             <Name>
-              <span>최재우</span>
-              <Major>FE</Major>
+              <span>{user.nickname}</span>
+              <Major>{user.major}</Major>
             </Name>
-            <Dates>{`${year}-${month}-${day}`}</Dates>
+            <Dates>
+              {now.getFullYear()}/{month}/{day}
+            </Dates>
           </Info>
         </ProfileContainer>
         <BorderLine />

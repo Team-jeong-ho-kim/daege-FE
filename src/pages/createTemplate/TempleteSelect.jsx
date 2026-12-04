@@ -8,7 +8,7 @@ import Back from "@assets/left-arrow.svg";
 
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { getTempletes } from "./utils/posts.js";
+import { getTempletes } from "@utils/posts.js";
 
 export default function TempleteSelect() {
   const navigate = useNavigate();

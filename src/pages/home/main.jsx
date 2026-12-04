@@ -12,9 +12,9 @@ import Create from "@assets/write.svg";
 import Templete from "@assets/copy-plus.svg";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getPosts, getPost } from "./utils/posts.js";
+import { getPosts, getPost } from "@utils/posts.js";
 
-export default function App() {
+export default function Main() {
   const [isOpen, setIsOpen] = useState(false);
   const [posts, setPosts] = useState([]);
   const [pageNum, setPageNum] = useState(1);
@@ -29,25 +29,6 @@ export default function App() {
     const data = getPosts();
     setPosts(data);
   }, []);
-
-  // useEffect(() => {
-  //   async function PostLoad() {
-  //     try {
-  //       const response = await fetch("/posts");
-
-  //       if (!response.ok) {
-  //         throw new Error("게시글 목록을 불러오지 못했습니다.");
-  //       }
-
-  //       const data = await response.json();
-  //       setPosts(data);
-  //     } catch (error) {
-  //       console.error(error);
-  //     }
-  //   }
-
-  //   PostLoad();
-  // }, []);
 
   return (
     <>
@@ -104,11 +85,13 @@ export default function App() {
               onClick={() => setIsOpen(!isOpen)}
             />
           </Plus>
-          <Footer
-            pageNum={pageNum}
-            setPageNum={setPageNum}
-            totalPages={totalPages}
-          />
+          {posts.length === 0 ? null : (
+            <Footer
+              pageNum={pageNum}
+              setPageNum={setPageNum}
+              totalPages={totalPages}
+            />
+          )}
         </Container>
       </Body>
     </>

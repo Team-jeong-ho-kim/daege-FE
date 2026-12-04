@@ -6,7 +6,7 @@ import Footer from "@components/Pagination.jsx";
 
 import Back from "@assets/left-arrow.svg";
 
-import { getPosts, getPost, getTempletes } from "./utils/posts.js";
+import { getTempletes } from "@utils/posts.js";
 
 import { useNavigate, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";

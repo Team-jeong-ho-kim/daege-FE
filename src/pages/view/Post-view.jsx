@@ -21,12 +21,31 @@ export default function Postview() {
     return <p>게시글을 찾을 수 없습니다.</p>;
   }
 
+  const date = new Date(post.createdAt);
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
   const user = JSON.parse(localStorage.getItem("user"));
 
-  const usersItem = {
-    ...user,
-  };
+  function handleLikeClick() {
+    const comment = JSON.parse(localStorage.getItem("comments")) || [];
 
+    const newComments = {
+      id: now,
+      name: user.nickname,
+      contents: contents,
+      createdAt: now,
+    };
+
+    comment.push(newComments);
+    localStorage.setItem("comments", JSON.stringify(comment));
+
+    const postComments = comment.filter(
+      (item) => String(item.postId) === String(post.id),
+    );
+    const commentCount = postComments.length;
+    commentSetCount(commentCount);
+  }
   return (
     <>
       <HeaderStyle>
@@ -46,10 +65,12 @@ export default function Postview() {
           <img src={Profile} />
           <Info>
             <Name>
-              <span>{usersItem.nickname}</span>
-              <Major>{usersItem.major}</Major>
+              <span>{user.nickname}</span>
+              <Major>{user.major}</Major>
             </Name>
-            <Date1>{post.date}</Date1>
+            <Date1>
+              {date.getFullYear()}/{month}/{day}
+            </Date1>
           </Info>
         </li>
         <li
@@ -102,13 +123,19 @@ export default function Postview() {
               <Comment>
                 <img src={Profile} />
                 <CommentInfo>
-                  <Title>{usersItem.nickname}</Title>
+                  <Title>{user.nickname}</Title>
                   <Text>댓글 내용입니다.</Text>
                 </CommentInfo>
               </Comment>
             </CommentContainer>
           </Footbody>
           <Foot>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleCommentSubmit();
+              }}
+            />
             <Registration type="text" placeholder="댓글을 입력하세요." />
             <RegistrationBtn>등록</RegistrationBtn>
           </Foot>
