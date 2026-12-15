@@ -1,13 +1,39 @@
 import styled from "@emotion/styled";
 import Header from "@components/Header";
-import Post from "@components/Post";
+import Templete from "@components/Templete";
 import ProfileImage from "@assets/profile.svg";
-import nextImage from "@assets/next.svg";
+import NextImage from "@assets/next.svg";
+
+import { useState, useEffect } from "react";
+import { getTempletes, getPosts } from "@utils/posts.js";
 
 export default function MyPage() {
+  const [templetes, setTempletes] = useState([]);
+  const [pageNum, setPageNum] = useState(1);
+  const [posts, setPosts] = useState([]);
+  const postsPerPage = 4;
+
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  const startIndex = (pageNum - 1) * postsPerPage;
+  const currentPosts = templetes.slice(
+    Math.max(0, startIndex - 1),
+    startIndex + postsPerPage - 1,
+  );
+
+  useEffect(() => {
+    setTempletes(getTempletes());
+  }, []);
+
+  useEffect(() => {
+    const data = getPosts();
+    setPosts(data);
+  }, []);
   return (
     <PageWrapper>
-      <Header />
+      <HeaderStyle>
+        <Header />
+      </HeaderStyle>
 
       <Container>
         <MainTitle>마이페이지</MainTitle>
@@ -15,11 +41,11 @@ export default function MyPage() {
         <ProfileSection>
           <Avatar src={ProfileImage} alt="프로필" />
           <UserInfo>
-            <UserName>김수인</UserName>
+            <UserName>{user.name}</UserName>
             <UserMeta>
-              <UserId>suuin</UserId>
+              <UserId>{user.nickname}</UserId>
               <Divider />
-              <Badge>Design</Badge>
+              <Badge>{user.major}</Badge>
             </UserMeta>
           </UserInfo>
         </ProfileSection>
@@ -29,12 +55,14 @@ export default function MyPage() {
         </Section>
 
         <List>
-          <Post />
-          <Post />
-          <Post />
-          <Div>
-            <img src={nextImage} width="48px" height="48px" />
-          </Div>
+          {currentPosts.map((templete) => (
+            <Templete
+              key={templete.id}
+              title={templete.title}
+              Text={templete.description}
+            />
+          ))}
+          {posts.length < 3 ? null : <img src={NextImage} alt="다음" />}
         </List>
 
         <Section>
@@ -49,6 +77,10 @@ export default function MyPage() {
     </PageWrapper>
   );
 }
+
+const HeaderStyle = styled.div`
+  background-color: #fce7e3;
+`;
 
 // 전체 페이지
 const PageWrapper = styled.div`

@@ -1,17 +1,16 @@
 import styled from "@emotion/styled";
 
-import TempleteSelect from "@components/Templete";
+import Templete from "@components/Templete";
 import Header from "@components/header";
 import Footer from "@components/Pagination.jsx";
 
 import Back from "@assets/left-arrow.svg";
 
+import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
 import { getTempletes } from "@utils/posts.js";
 
-import { useNavigate, useLocation } from "react-router-dom";
-import { useEffect, useState } from "react";
-
-export default function Templete() {
+export default function TempleteSelect() {
   const navigate = useNavigate();
   const [selected, setSelected] = useState(null);
   const [pageNum, setPageNum] = useState(1);
@@ -26,11 +25,11 @@ export default function Templete() {
     Math.max(0, startIndex - 1),
     startIndex + postsPerPage - 1,
   );
-  const location = useLocation();
 
   useEffect(() => {
     setTempletes(getTempletes());
-  }, [location]);
+  }, []);
+
   return (
     <>
       <HeaderStyle>
@@ -40,23 +39,33 @@ export default function Templete() {
         src={Back}
         width="32px"
         height="32px"
-        onClick={() => navigate("/", { replace: true })}
+        onClick={() => navigate("/home", { replace: true })}
       />
       <MainContainer>
         <TitleContainer>
-          <Title>내 템플릿</Title>
+          <Title>템플릿 선택을 선택해주세요</Title>
         </TitleContainer>
         <TempleteContainer>
-          {pageNum === 1 && (
-            <TempleteSelect
-              title="+"
-              $active={selected === "new"}
-              onClick={() => setSelected(selected === "new" ? null : "new")}
-            />
-          )}
-
+          <Templete
+            title="기본 템플릿"
+            Text="빈 입력창입니다."
+            $active={selected === 1}
+            onClick={() => setSelected(selected === 1 ? null : 1)}
+          ></Templete>
+          <Templete
+            title="교시별 템플릿"
+            Text="8,9,10교시로 나누어져있습니다."
+            $active={selected === 2}
+            onClick={() => setSelected(selected === 2 ? null : 2)}
+          ></Templete>
+          <Templete
+            title="질문답 템플릿"
+            Text="질문 후 답을 하는 형식으로 나누어져있습니다."
+            $active={selected === 3}
+            onClick={() => setSelected(selected === 3 ? null : 3)}
+          ></Templete>
           {currentPosts.map((templete) => (
-            <TempleteSelect
+            <Templete
               key={templete.id}
               title={templete.title}
               Text={templete.description}
@@ -79,7 +88,9 @@ export default function Templete() {
           <SubmitBtn
             onClick={() => {
               if (selected !== null) {
-                navigate(`/templete/create/${selected}`);
+                navigate(`/post/create/${selected}`, {
+                  state: { selected },
+                });
               } else {
                 alert("템플릿을 선택해주세요");
               }

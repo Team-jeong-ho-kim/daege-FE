@@ -157,7 +157,7 @@ export default function TempleteMake() {
         src={Back}
         width="32px"
         height="32px"
-        onClick={() => navigate("-1", { replace: true })}
+        onClick={() => navigate(-1, { replace: true })}
       />
       <Trashcan
         onClick={() => {

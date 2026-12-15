@@ -52,7 +52,10 @@ export default function Postview() {
         <Header />
       </HeaderStyle>
 
-      <BackBtn src={Back} onClick={() => navigate("/", { replace: true })} />
+      <BackBtn
+        src={Back}
+        onClick={() => navigate("/home", { replace: true })}
+      />
 
       <TitleSection>
         <TitleContainer>

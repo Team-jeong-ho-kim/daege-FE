@@ -29,7 +29,10 @@ export default function Templeteview() {
         <Header />
       </HeaderStyle>
 
-      <BackBtn src={Back} onClick={() => navigate("/", { replace: true })} />
+      <BackBtn
+        src={Back}
+        onClick={() => navigate("/home", { replace: true })}
+      />
 
       <ProfileContainer>
         <li style={{ display: "flex", alignItems: "center", gap: "8px" }}>
