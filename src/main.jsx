@@ -25,7 +25,7 @@ createRoot(document.getElementById("root")).render(
         <Route path="/login" element={<Login />} />
         <Route path="/signup1" element={<Signup1 />} />
         <Route path="/signup2" element={<Signup2 />} />
-        <Route path="/main" element={<Main />} />
+        <Route path="/home" element={<Main />} />
         <Route path="/templete" element={<TempleteChoice />} />
         <Route path="/post/create/:id" element={<PostCreate />} />
         <Route path="/post/:id" element={<PostView />} />

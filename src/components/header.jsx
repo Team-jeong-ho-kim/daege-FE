@@ -12,7 +12,7 @@ export default function header() {
   }
   return (
     <Bg>
-      <Align onClick={() => navigate("/")}>
+      <Align onClick={() => navigate("/home")}>
         <img src={Logo} alt="로고" width="48" height="48" />
         <span>
           <strong>대게</strong>
