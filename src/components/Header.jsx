@@ -1,55 +1,41 @@
-import React from "react";
 import styled from "@emotion/styled";
-import { useNavigate } from "react-router-dom";
 import Logo from "@assets/logo.png";
 import Profile from "@assets/profile.svg";
 
-export default function Header() {
+import { useNavigate } from "react-router-dom";
+
+export default function header() {
   const navigate = useNavigate();
 
+  function handleLogoClick() {
+    navigate("/mypage");
+  }
   return (
-    <HeaderStyle>
+    <Bg>
       <Align onClick={() => navigate("/")}>
-        <img src={Logo} alt="로고" width="40" height="40" />
-        <LogoText>대게</LogoText>
+        <img src={Logo} alt="로고" width="48" height="48" />
+        <span>
+          <strong>대게</strong>
+        </span>
       </Align>
-      <Align onClick={() => navigate("/mypage")}>
-        <ProfileIcon src={Profile} alt="profile" />
-        <MyPageText>마이페이지</MyPageText>
+      <Align onClick={handleLogoClick}>
+        <img src={Profile} alt="profile" width="40" height="40" />
+        <span>마이페이지</span>
       </Align>
-    </HeaderStyle>
+    </Bg>
   );
 }
-
-const HeaderStyle = styled.header`
+const Bg = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 120px;
-  background-color: #fce7e3;
+  margin: 0 100px;
+  padding: 8px;
 `;
 
 const Align = styled.div`
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   cursor: pointer;
-`;
-
-const LogoText = styled.span`
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: #111;
-`;
-
-const ProfileIcon = styled.img`
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-`;
-
-const MyPageText = styled.span`
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #333;
 `;
