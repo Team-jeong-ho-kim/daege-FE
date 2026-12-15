@@ -1,29 +1,34 @@
 import styled from "@emotion/styled";
 import Header from "@components/Header";
-import Templete from "@components/Templete";
+import MyPagePost from "@components/MyPagePost";
+import MyPageTempletes from "@components/mypageTemplete";
+
 import ProfileImage from "@assets/profile.svg";
 import NextImage from "@assets/next.svg";
 
 import { useState, useEffect } from "react";
-import { getTempletes, getPosts } from "@utils/posts.js";
+import { getPosts, getTempletes } from "@utils/posts.js";
+import { useLocation } from "react-router-dom";
 
 export default function MyPage() {
-  const [templetes, setTempletes] = useState([]);
   const [pageNum, setPageNum] = useState(1);
   const [posts, setPosts] = useState([]);
   const postsPerPage = 4;
+  const [templetes, setTempletes] = useState([]);
 
+  const location = useLocation();
   const user = JSON.parse(localStorage.getItem("user"));
 
   const startIndex = (pageNum - 1) * postsPerPage;
-  const currentPosts = templetes.slice(
+  const currentPosts = posts.slice(startIndex, startIndex + postsPerPage);
+  const currentTemplates = templetes.slice(
     Math.max(0, startIndex - 1),
     startIndex + postsPerPage - 1,
   );
 
   useEffect(() => {
     setTempletes(getTempletes());
-  }, []);
+  }, [location]);
 
   useEffect(() => {
     const data = getPosts();
@@ -55,19 +60,34 @@ export default function MyPage() {
         </Section>
 
         <List>
-          {currentPosts.map((templete) => (
-            <Templete
-              key={templete.id}
-              title={templete.title}
-              Text={templete.description}
-            />
-          ))}
+          {posts.length === 0 ? (
+            <EmptyState>게시글이 비어있습니다.</EmptyState>
+          ) : (
+            currentPosts.map((post) => (
+              <MyPagePost
+                key={post.id}
+                id={post.id}
+                title={post.title}
+                onClick={() => navigate(`/post/${post.id}`)}
+              />
+            ))
+          )}
           {posts.length < 3 ? null : <img src={NextImage} alt="다음" />}
         </List>
 
         <Section>
           <SectionTitle>내 템플릿</SectionTitle>
         </Section>
+
+        <List>
+          {currentTemplates.map((templete) => (
+            <MyPageTempletes
+              key={templete.id}
+              title={templete.title}
+              Text={templete.description}
+            />
+          ))}
+        </List>
 
         <BottomButtonGroup>
           <ActionButton $variant="primary">수정하기</ActionButton>
@@ -80,6 +100,11 @@ export default function MyPage() {
 
 const HeaderStyle = styled.div`
   background-color: #fce7e3;
+`;
+
+const EmptyState = styled.h1`
+  text-align: center;
+  color: gray;
 `;
 
 // 전체 페이지
@@ -205,9 +230,4 @@ const ActionButton = styled.button`
   background-color: ${({ $variant }) =>
     $variant === "primary" ? "#ff7676" : "#111"};
   color: #fff;
-`;
-
-// 다음 페이지 버튼 영역
-const Div = styled.div`
-  cursor: pointer;
 `;
