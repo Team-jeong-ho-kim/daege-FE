@@ -1,7 +1,7 @@
 import { request } from "@api/client";
 
 export function getPost(boardId) {
-  return request(`/board/${boardId}`, {
+  return request(`/api/board/${boardId}`, {
     method: "GET",
   });
 }
