@@ -4,6 +4,7 @@ import Post from "@components/post.jsx";
 import Header from "@components/header.jsx";
 import DropMenu from "@components/DropMenu.jsx";
 import Footer from "@components/Pagination.jsx";
+import ProfileModal from "@components/ProfileModal";
 
 import PlusBtn from "@assets/plus.svg";
 import Cancel from "@assets/cancel.svg";
@@ -16,6 +17,7 @@ import { getPosts, getPost } from "@utils/posts.js";
 
 export default function Main() {
   const [isOpen, setIsOpen] = useState(false);
+  const [openModal, setOpenModal] = useState(false);
   const [posts, setPosts] = useState([]);
   const [pageNum, setPageNum] = useState(1);
   const navigate = useNavigate();
@@ -48,10 +50,12 @@ export default function Main() {
                   id={post.id}
                   title={post.title}
                   onClick={() => navigate(`/post/${post.id}`)}
+                  onModalClick={() => setOpenModal(true)}
                 />
               ))
             )}
           </PostList>
+          {openModal && <ProfileModal />}
           <Plus>
             <Align
               style={{ display: isOpen ? "flex" : "none" }}

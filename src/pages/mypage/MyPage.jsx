@@ -2,38 +2,45 @@ import styled from "@emotion/styled";
 import Header from "@components/Header";
 import MyPagePost from "@components/MyPagePost";
 import MyPageTempletes from "@components/mypageTemplete";
+import getMyPage from "@api/profile/getMypage";
+import UpdateModal from "@components/UpdateModal";
 
 import ProfileImage from "@assets/profile.svg";
 import NextImage from "@assets/next.svg";
 
 import { useState, useEffect } from "react";
-import { getPosts, getTempletes } from "@utils/posts.js";
-import { useLocation } from "react-router-dom";
 
 export default function MyPage() {
   const [pageNum, setPageNum] = useState(1);
-  const [posts, setPosts] = useState([]);
-  const postsPerPage = 4;
-  const [templetes, setTempletes] = useState([]);
+  const [profile, setProfile] = useState(null);
+  const [isOpen, setIsOpen] = useState(false);
 
-  const location = useLocation();
-  const user = JSON.parse(localStorage.getItem("user"));
+  const postsPerPage = 4;
+
+  const posts = profile?.posts ?? [];
+  const templates = profile?.template ?? [];
 
   const startIndex = (pageNum - 1) * postsPerPage;
   const currentPosts = posts.slice(startIndex, startIndex + postsPerPage);
-  const currentTemplates = templetes.slice(
+  const currentTemplates = templates.slice(
     Math.max(0, startIndex - 1),
     startIndex + postsPerPage - 1,
   );
 
-  useEffect(() => {
-    setTempletes(getTempletes());
-  }, [location]);
+  const fetchProfile = async () => {
+    try {
+      const data = await getMyPage();
+      setProfile(data);
+    } catch (error) {
+      console.error("마이페이지 조회 실패:", error);
+    }
+  };
 
   useEffect(() => {
-    const data = getPosts();
-    setPosts(data);
+    fetchProfile();
   }, []);
+
+  if (!profile) return <p>로딩 중 ...</p>;
   return (
     <PageWrapper>
       <HeaderStyle>
@@ -46,11 +53,11 @@ export default function MyPage() {
         <ProfileSection>
           <Avatar src={ProfileImage} alt="프로필" />
           <UserInfo>
-            <UserName>{user.name}</UserName>
+            <UserName>{profile.name}</UserName>
             <UserMeta>
-              <UserId>{user.nickname}</UserId>
+              <UserId>{profile.nickname}</UserId>
               <Divider />
-              <Badge>{user.major}</Badge>
+              <Badge>{profile.majors?.join(", ")}</Badge>
             </UserMeta>
           </UserInfo>
         </ProfileSection>
@@ -60,18 +67,14 @@ export default function MyPage() {
         </Section>
 
         <List>
-          {posts.length === 0 ? (
-            <EmptyState>게시글이 비어있습니다.</EmptyState>
-          ) : (
-            currentPosts.map((post) => (
-              <MyPagePost
-                key={post.id}
-                id={post.id}
-                title={post.title}
-                onClick={() => navigate(`/post/${post.id}`)}
-              />
-            ))
-          )}
+          {currentPosts.map((post) => (
+            <MyPagePost
+              key={post.id}
+              id={post.id}
+              title={post.title}
+              onClick={() => navigate(`/post/${post.id}`)}
+            />
+          ))}
           {posts.length < 3 ? null : <img src={NextImage} alt="다음" />}
         </List>
 
@@ -80,17 +83,27 @@ export default function MyPage() {
         </Section>
 
         <List>
-          {currentTemplates.map((templete) => (
+          {currentTemplates.map((template) => (
             <MyPageTempletes
-              key={templete.id}
-              title={templete.title}
-              Text={templete.description}
+              key={template.id}
+              title={template.title}
+              Text={template.description}
             />
           ))}
         </List>
 
+        {isOpen && (
+          <UpdateModal
+            onClose={() => setIsOpen(false)}
+            profile={profile}
+            onUpdated={fetchProfile}
+          />
+        )}
+
         <BottomButtonGroup>
-          <ActionButton $variant="primary">수정하기</ActionButton>
+          <ActionButton $variant="primary" onClick={() => setIsOpen(true)}>
+            수정하기
+          </ActionButton>
           <ActionButton $variant="dark">로그아웃</ActionButton>
         </BottomButtonGroup>
       </Container>

@@ -6,7 +6,7 @@ import likedIcon from "@assets/like-fill.svg";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-export default function post({ title, onClick, id }) {
+export default function post({ title, onClick, id, onModalClick }) {
   const navigate = useNavigate();
   const [likeCount, likeSetCount] = useState(0);
   const [commentCount, commentSetCount] = useState(0);
@@ -24,8 +24,8 @@ export default function post({ title, onClick, id }) {
   return (
     <>
       <Post>
-        <span onClick={onClick}>
-          <Posthead>
+        <span>
+          <Posthead onClick={onModalClick}>
             <div>
               <span>{user.nickname}</span>
               <span>/</span>
@@ -35,7 +35,9 @@ export default function post({ title, onClick, id }) {
               {date.getFullYear()}/{month}/{day}
             </span>
           </Posthead>
-          <Title>{title}</Title>
+          <span onClick={onClick}>
+            <Title>{title}</Title>
+          </span>
         </span>
         <Postfoot>
           <li
