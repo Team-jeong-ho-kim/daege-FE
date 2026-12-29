@@ -1,7 +1,6 @@
 import styled from "@emotion/styled";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import updateMyPage from "@api/profile/updateMyPage";
-import getProfile from "@api/profile/getProfile";
 
 export default function UpdateModal({ onClose, profile, onUpdated }) {
   const [form, setForm] = useState({
@@ -16,6 +15,15 @@ export default function UpdateModal({ onClose, profile, onUpdated }) {
     setForm((prev) => ({
       ...prev,
       [name]: value,
+    }));
+  };
+
+  const handleMajorChange = (e) => {
+    const { value } = e.target;
+
+    setForm((prev) => ({
+      ...prev,
+      majors: value ? [value] : [],
     }));
   };
 
@@ -41,7 +49,10 @@ export default function UpdateModal({ onClose, profile, onUpdated }) {
           onChange={handleChange}
           placeholder={form.nickname}
         />
-        <input name="major" onChange={handleChange} placeholder={form.majors} />
+        <Select value={form.majors[0] ?? ""} onChange={handleMajorChange}>
+          <option value="FE">FE</option>
+          <option value="BE">BE</option>
+        </Select>
         <Btn onClick={onClose}>취소</Btn>
         <Btn onClick={handleSubmit}>저장</Btn>
       </ModalContainer>
@@ -58,6 +69,8 @@ const ModalContainer = styled.div`
   height: 500px;
 `;
 
-const Name = styled.h2``;
-
 const Btn = styled.button``;
+
+const Select = styled.select`
+  display: block;
+`;
