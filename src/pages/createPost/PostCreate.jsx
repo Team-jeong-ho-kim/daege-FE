@@ -76,7 +76,7 @@ export default function Post() {
         src={Back}
         width="32px"
         height="32px"
-        onClick={() => navigate("-1", { replace: true })}
+        onClick={() => navigate(-1, { replace: true })}
       />
       <form
         onSubmit={(e) => {

@@ -9,8 +9,8 @@ import MyPage from "@pages/mypage/MyPage.jsx";
 import SuperAdmin from "@pages/admin/SuperAdmin.jsx";
 import Main from "@pages/home/main.jsx";
 import PostCreate from "@pages/createPost/PostCreate.jsx";
-import TempleteChoice from "@pages/createPost/TempletesChoice.jsx";
-import TempleteSelect from "@pages/createTemplate/TempleteSelect.jsx";
+import TempleteChoice from "@pages/createTemplate/TempletesChoice.jsx";
+import TempleteSelect from "@pages/createPost/TempleteSelect.jsx";
 import TempleteCreate from "@pages/createTemplate/TempleteCreate.jsx";
 import PostView from "@pages/view/Post-view.jsx";
 import Templeteview from "@pages/view/Templete-view.jsx";
@@ -25,7 +25,7 @@ createRoot(document.getElementById("root")).render(
         <Route path="/login" element={<Login />} />
         <Route path="/signup1" element={<Signup1 />} />
         <Route path="/signup2" element={<Signup2 />} />
-        <Route path="/main" element={<Main />} />
+        <Route path="/home" element={<Main />} />
         <Route path="/templete" element={<TempleteChoice />} />
         <Route path="/post/create/:id" element={<PostCreate />} />
         <Route path="/post/:id" element={<PostView />} />

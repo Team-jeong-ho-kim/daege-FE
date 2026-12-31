@@ -33,9 +33,4 @@ const Templete = styled.button`
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  &:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 5px 5px gray;
-    background-color: #eb5757;
-  }
 `;
